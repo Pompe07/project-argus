@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-gray-50 text-gray-900 font-sans;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Custom scrollbar for sidebar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-navy-900;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-navy-600 rounded-full;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-navy-500;
+  }
+}
+
+@layer components {
+  /* Reusable card */
+  .card {
+    @apply bg-white rounded-lg border border-gray-200 shadow-sm;
+  }
+
+  /* Stat badge */
+  .stat-card {
+    @apply card p-5 flex flex-col gap-1;
+  }
+
+  /* Table styles */
+  .data-table {
+    @apply w-full text-sm border-collapse;
+  }
+  .data-table thead tr {
+    @apply bg-navy-900 text-white;
+  }
+  .data-table thead th {
+    @apply px-4 py-3 text-left font-semibold tracking-wide text-xs uppercase whitespace-nowrap;
+  }
+  .data-table tbody tr {
+    @apply border-b border-gray-100 hover:bg-blue-50 transition-colors;
+  }
+  .data-table tbody tr:nth-child(even) {
+    @apply bg-gray-50;
+  }
+  .data-table tbody td {
+    @apply px-4 py-3 text-gray-700;
+  }
+
+  /* Form inputs */
+  .form-input {
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md text-sm
+           focus:outline-none focus:ring-2 focus:ring-navy-600 focus:border-navy-600
+           bg-white text-gray-900 placeholder-gray-400;
+  }
+  .form-label {
+    @apply block text-xs font-semibold text-gray-600 uppercase tracking-wide mb-1;
+  }
+  .form-select {
+    @apply form-input;
+  }
+
+  /* Buttons */
+  .btn-primary {
+    @apply px-4 py-2 bg-navy-900 text-white text-sm font-semibold rounded-md
+           hover:bg-navy-700 transition-colors focus:outline-none focus:ring-2 focus:ring-navy-500;
+  }
+  .btn-secondary {
+    @apply px-4 py-2 bg-white text-navy-900 text-sm font-semibold rounded-md
+           border border-navy-900 hover:bg-navy-50 transition-colors focus:outline-none;
+  }
+  .btn-danger {
+    @apply px-4 py-2 bg-red-600 text-white text-sm font-semibold rounded-md
+           hover:bg-red-700 transition-colors focus:outline-none;
+  }
+  .btn-ghost {
+    @apply px-3 py-1.5 text-navy-900 text-sm font-medium rounded-md
+           hover:bg-gray-100 transition-colors;
+  }
+
+  /* Status badges */
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold;
+  }
+  .badge-active {
+    @apply badge bg-emerald-100 text-emerald-800;
+  }
+  .badge-inactive {
+    @apply badge bg-gray-100 text-gray-600;
+  }
+  .badge-pending {
+    @apply badge bg-amber-100 text-amber-800;
+  }
+  .badge-complete {
+    @apply badge bg-blue-100 text-blue-800;
+  }
+
+  /* Modal overlay */
+  .modal-overlay {
+    @apply fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4;
+  }
+  .modal-box {
+    @apply bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto;
+  }
+  .modal-header {
+    @apply flex items-center justify-between px-6 py-4 border-b border-gray-200 bg-navy-900 rounded-t-xl;
+  }
+
+  /* Nav item */
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm font-medium
+           text-navy-200 hover:bg-navy-700 hover:text-white transition-all cursor-pointer;
+  }
+  .nav-item-active {
+    @apply nav-item bg-navy-700 text-white;
+  }
+
+  /* Section title */
+  .section-title {
+    @apply text-base font-bold text-navy-900 uppercase tracking-widest mb-4;
+  }
+
+  /* Tab button */
+  .tab-btn {
+    @apply px-4 py-2 text-sm font-semibold border-b-2 transition-colors whitespace-nowrap;
+  }
+  .tab-btn-active {
+    @apply tab-btn border-navy-900 text-navy-900;
+  }
+  .tab-btn-inactive {
+    @apply tab-btn border-transparent text-gray-500 hover:text-navy-700 hover:border-gray-300;
+  }
+}
